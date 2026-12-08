@@ -19,8 +19,10 @@ Bu dosya, FERMAN üzerinde çalışan Claude oturumları için kalıcı bağlamd
 | Lisans | AGPL-3.0, tek lisans; dış katkılar CLA ile |
 | Windows imzası | SignPath Foundation (ücretsiz OSS programı); yedek plan OV sertifika |
 | Güncelleme güveni | Kendi Ed25519 anahtarımız; ajan doğrulayamadığı hiçbir şeyi çalıştırmaz |
+| İmza biçimi | Ayrık `DOSYA.sig` JSON zarfı; ad+sürüm+SHA-256+boyut imzalanır; release + çevrimdışı recovery anahtarı (0007, önerildi) |
 | Linux paket imzası | Kendi GPG anahtarımız |
 | Platform önceliği | Windows (istemci + Server 2016–2025) önce; Pardus, Debian, Ubuntu resmi; Red Hat ailesi sonra |
+| Windows COM (WUA, WMI) | `go-ole` + `golang.org/x/sys` (0008, önerildi; WUA denemesine bağlı) |
 | Domain katılımı | Offline domain join; dosyayı domain'e üye bir Windows sunucudaki ajan üretir |
 
 ## Yol haritası
@@ -40,7 +42,7 @@ MVP (v0.1) 30 hafta, 8 faz:
 
 MVP sonrası: Faz 2 İmaj (PXE), Faz 3 Güvenlik (CVE, CIS/KVKK), Faz 4 Operasyon (Red Hat, uzak masaüstü), Faz 5 Ölçek ve zekâ.
 
-**Şu anki durum:** F0 başladı. Depo iskeleti kuruldu.
+**Şu anki durum:** F0 sürüyor. Depo iskeleti kuruldu. Ed25519 imza paketi (`internal/signing`) ve `ferman-sign` aracı yazıldı; üretim anahtarı henüz üretilmedi (`docs/guncelleme-anahtari.md`), gömülü anahtar listesi boş olduğundan ajan her imzayı reddeder. Windows Update denemesi için `ferman-wuaprobe` yazıldı; gerçek Windows makinelerde çalıştırılması bekleniyor (`docs/deneyler/windows-update-api.md`).
 
 ## Kod kuralları
 
