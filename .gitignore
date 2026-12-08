@@ -4,6 +4,8 @@
 *.exe
 /ferman-server
 /ferman-agent
+/ferman-sign
+/ferman-wuaprobe
 
 # Go
 *.test

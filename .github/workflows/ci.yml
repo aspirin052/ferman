@@ -57,8 +57,12 @@ jobs:
           ldflags="-s -w -X github.com/aspirin052/ferman/internal/version.Version=dev-${GITHUB_SHA::7} -X github.com/aspirin052/ferman/internal/version.Commit=${GITHUB_SHA::7} -X github.com/aspirin052/ferman/internal/version.Date=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           mkdir -p dist
           go build -trimpath -ldflags "$ldflags" -o "dist/ferman-agent-${GOOS}-${GOARCH}${ext}" ./cmd/ferman-agent
+          go build -trimpath -ldflags "$ldflags" -o "dist/ferman-sign-${GOOS}-${GOARCH}${ext}" ./cmd/ferman-sign
           if [ "$GOOS" = linux ]; then
             go build -trimpath -ldflags "$ldflags" -o "dist/ferman-server-${GOOS}-${GOARCH}" ./cmd/ferman-server
+          fi
+          if [ "$GOOS" = windows ]; then
+            go build -trimpath -ldflags "$ldflags" -o "dist/ferman-wuaprobe-${GOOS}-${GOARCH}${ext}" ./cmd/ferman-wuaprobe
           fi
       - uses: actions/upload-artifact@v4
         with:
