@@ -1,0 +1,25 @@
+# Build output
+/bin/
+/dist/
+*.exe
+/ferman-server
+/ferman-agent
+
+# Go
+*.test
+*.out
+coverage.*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets: never commit signing keys or local config
+*.key
+*.pem
+*.p12
+*.pfx
+.env
+.env.*
